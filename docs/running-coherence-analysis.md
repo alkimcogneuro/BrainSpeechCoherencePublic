@@ -8,12 +8,12 @@ This page covers two things:
 2. How to plot the results once a run has finished.
 
 It assumes you already have EEG data loaded into the `EEG_struct` format this repo uses
-(see `dev/ACSEEG_read_data.m` / `dev/load_data_acseeg.m` if you need to build one) and the
+(see `src/ACSEEG_read_data.m` / `src/load_data_acseeg.m` if you need to build one) and the
 corresponding speech audio files as `.wav` files.
 
 ## 1. Before you run it
 
-Open `dev/TestScripts/script_runCoherenceAnalysis.m` in MATLAB. Near the top, under the banner
+Open `src/TestScripts/script_runCoherenceAnalysis.m` in MATLAB. Near the top, under the banner
 
 ```matlab
 % USER SHOULD SET THESE PARAMETERS BEFORE RUNNING THIS SCRIPT
