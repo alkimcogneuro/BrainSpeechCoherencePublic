@@ -2,25 +2,25 @@
 
 This page covers two things:
 
-1. How to run `dev/TestScripts/script_runCoherenceAnalysis.m`, which computes brain–speech
+1. How to run `src/TestScripts/script_runCoherenceAnalysis.m`, which computes brain–speech
    coherence (Welch-segmented cross-spectral density → band-averaged magnitude-squared
    coherence, with an optional permutation/shuffle significance test) for a list of subjects.
 2. How to plot the results once a run has finished.
 
 It assumes you already have EEG data loaded into the `EEG_struct` format this repo uses
-(see `dev/ACSEEG_read_data.m` / `dev/load_data_acseeg.m` if you need to build one) and the
+(see `src/ACSEEG_read_data.m` / `src/load_data_acseeg.m` if you need to build one) and the
 corresponding speech audio files as `.wav` files.
 
 ## 1. Before you run it
 
-Open `dev/TestScripts/script_runCoherenceAnalysis.m` in MATLAB. Near the top, under the banner
+Open `src/TestScripts/script_runCoherenceAnalysis.m` in MATLAB. Near the top, under the banner
 
 ```matlab
 % USER SHOULD SET THESE PARAMETERS BEFORE RUNNING THIS SCRIPT
 ```
 
 edit the following variables directly in the file. The defaults checked into the repo are
-development values — they will very likely not be the right values for your data or your
+srcelopment values — they will very likely not be the right values for your data or your
 machine's file paths.
 
 | Parameter | What it controls |
@@ -44,8 +44,8 @@ per subject.
 
 ## 2. Running it
 
-Make sure `dev/`, `dev/TestScripts/`, and `dev/PlottingFunctions/` are on your MATLAB path
-(e.g. `addpath(genpath('path/to/BrainSpeechCoherence/dev'))`), then either open the script and
+Make sure `src/`, `src/TestScripts/`, and `src/PlottingFunctions/` are on your MATLAB path
+(e.g. `addpath(genpath('path/to/BrainSpeechCoherence/src'))`), then either open the script and
 press **Run**, or from the Command Window:
 
 ```matlab
@@ -97,7 +97,7 @@ to show). A few things are flagged automatically if they look wrong:
 ## 5. Plotting the results of a completed run
 
 Once a run has finished, reload its per-subject files and plot them with
-`dev/LoadCoherenceResultsFromFolder.m` and `dev/PlottingFunctions/PlotSubjectsAndGroupTopography.m`.
+`src/LoadCoherenceResultsFromFolder.m` and `src/PlottingFunctions/PlotSubjectsAndGroupTopography.m`.
 This works even in a brand-new MATLAB session — you just need to know (or look up, in that
 run's `coherence_control_analysis_parameters.txt`) the `output_dir` that run used.
 
